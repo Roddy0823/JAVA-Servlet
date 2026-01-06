@@ -1,0 +1,18 @@
+# Build results
+/target/
+/deps/
+*.war
+
+# Database
+pensum_manager.db
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+
+# Logs
+*.log
