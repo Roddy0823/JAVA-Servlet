@@ -40,6 +40,9 @@ public class EstudianteServlet extends HttpServlet {
             case "/insertar":
                 insertarEstudiante(request, response);
                 break;
+            case "/actualizar":
+                actualizarEstudiante(request, response);
+                break;
             default:
                 listarEstudiantes(request, response);
                 break;
@@ -47,7 +50,7 @@ public class EstudianteServlet extends HttpServlet {
     }
 
     /**
-     * Maneja las peticiones GET (Lectura y Formularios).
+     * Maneja las peticiones GET (Lectura, Borrado y Formularios).
      */
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -61,6 +64,12 @@ public class EstudianteServlet extends HttpServlet {
                 break;
             case "/insertar":
                 insertarEstudiante(request, response);
+                break;
+            case "/eliminar":
+                eliminarEstudiante(request, response);
+                break;
+            case "/editar":
+                mostrarFormularioEdicion(request, response);
                 break;
             default:
                 listarEstudiantes(request, response);
@@ -87,6 +96,17 @@ public class EstudianteServlet extends HttpServlet {
     }
 
     /**
+     * Muestra el formulario para editar un estudiante existente.
+     */
+    private void mostrarFormularioEdicion(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        int id = Integer.parseInt(request.getParameter("id"));
+        Estudiante estudianteExistente = estudianteDAO.obtenerPorId(id);
+        request.setAttribute("estudiante", estudianteExistente);
+        request.getRequestDispatcher("estudiante-formulario.jsp").forward(request, response);
+    }
+
+    /**
      * Lee los datos del formulario y guarda el nuevo estudiante en la BD.
      */
     private void insertarEstudiante(HttpServletRequest request, HttpServletResponse response)
@@ -98,6 +118,31 @@ public class EstudianteServlet extends HttpServlet {
         Estudiante nuevoEstudiante = new Estudiante(nombre, correo, semestre);
         estudianteDAO.agregarEstudiante(nuevoEstudiante);
         // Redireccionar al listado principal para evitar reenvío de formulario
+        response.sendRedirect("lista");
+    }
+
+    /**
+     * Actualiza un estudiante existente.
+     */
+    private void actualizarEstudiante(HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+        int id = Integer.parseInt(request.getParameter("id"));
+        String nombre = request.getParameter("nombre");
+        String correo = request.getParameter("correo");
+        int semestre = Integer.parseInt(request.getParameter("semestre"));
+
+        Estudiante estudiante = new Estudiante(id, nombre, correo, semestre);
+        estudianteDAO.actualizarEstudiante(estudiante);
+        response.sendRedirect("lista");
+    }
+
+    /**
+     * Elimina un estudiante.
+     */
+    private void eliminarEstudiante(HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+        int id = Integer.parseInt(request.getParameter("id"));
+        estudianteDAO.eliminarEstudiante(id);
         response.sendRedirect("lista");
     }
 }

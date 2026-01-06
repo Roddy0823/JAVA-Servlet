@@ -81,4 +81,66 @@ public class EstudianteDAO {
         }
         return estudiantes;
     }
+
+    /**
+     * Obtiene un estudiante por su ID.
+     * 
+     * @param id ID del estudiante.
+     * @return Objeto Estudiante o null si no existe.
+     */
+    public Estudiante obtenerPorId(int id) {
+        Estudiante estudiante = null;
+        String sql = "SELECT * FROM estudiantes WHERE id = ?";
+        try (Connection conn = ConexionBD.getConexion();
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    estudiante = new Estudiante();
+                    estudiante.setId(rs.getInt("id"));
+                    estudiante.setNombre(rs.getString("nombre"));
+                    estudiante.setCorreo(rs.getString("correo"));
+                    estudiante.setSemestre(rs.getInt("semestre"));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return estudiante;
+    }
+
+    /**
+     * Actualiza los datos de un estudiante existente.
+     * 
+     * @param estudiante Objeto con los nuevos datos.
+     */
+    public void actualizarEstudiante(Estudiante estudiante) {
+        String sql = "UPDATE estudiantes SET nombre = ?, correo = ?, semestre = ? WHERE id = ?";
+        try (Connection conn = ConexionBD.getConexion();
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, estudiante.getNombre());
+            pstmt.setString(2, estudiante.getCorreo());
+            pstmt.setInt(3, estudiante.getSemestre());
+            pstmt.setInt(4, estudiante.getId());
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Elimina un estudiante por su ID.
+     * 
+     * @param id ID del estudiante a eliminar.
+     */
+    public void eliminarEstudiante(int id) {
+        String sql = "DELETE FROM estudiantes WHERE id = ?";
+        try (Connection conn = ConexionBD.getConexion();
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 }

@@ -15,7 +15,7 @@
 			<header>
 				<nav class="navbar navbar-expand-md navbar-dark" style="background-color: #39adb5">
 					<div>
-						<a href="https://www.sena.edu.co" class="navbar-brand"> App Gestor de Pensum </a>
+						<a href="<%=request.getContextPath()%>/" class="navbar-brand"> App Gestor de Pensum </a>
 					</div>
 
 					<ul class="navbar-nav">
@@ -40,6 +40,7 @@
 							<th>Nombre</th>
 							<th>Correo</th>
 							<th>Semestre</th>
+							<th>Acciones</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -57,6 +58,13 @@
 								</td>
 								<td>
 									<c:out value="${estudiante.semestre}" />
+								</td>
+								<td>
+									<a href="editar?id=<c:out value='${estudiante.id}' />"
+										class="btn btn-warning">Editar</a>
+									&nbsp;&nbsp;&nbsp;&nbsp;
+									<a href="eliminar?id=<c:out value='${estudiante.id}' />"
+										class="btn btn-danger">Eliminar</a>
 								</td>
 							</tr>
 						</c:forEach>
