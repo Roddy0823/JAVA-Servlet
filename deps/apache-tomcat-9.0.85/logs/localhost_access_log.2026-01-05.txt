@@ -1,0 +1,15 @@
+0:0:0:0:0:0:0:1 - - [05/Jan/2026:19:40:56 -0500] "GET /pensum-manager HTTP/1.1" 302 -
+0:0:0:0:0:0:0:1 - - [05/Jan/2026:19:40:58 -0500] "GET /pensum-manager/ HTTP/1.1" 302 -
+0:0:0:0:0:0:0:1 - - [05/Jan/2026:19:41:08 -0500] "GET /pensum-manager/list HTTP/1.1" 200 1139
+0:0:0:0:0:0:0:1 - - [05/Jan/2026:19:41:08 -0500] "GET /favicon.ico HTTP/1.1" 200 21630
+0:0:0:0:0:0:0:1 - - [05/Jan/2026:19:41:12 -0500] "GET /pensum-manager/new HTTP/1.1" 200 1398
+0:0:0:0:0:0:0:1 - - [05/Jan/2026:19:41:29 -0500] "POST /pensum-manager/insert HTTP/1.1" 302 -
+0:0:0:0:0:0:0:1 - - [05/Jan/2026:19:41:29 -0500] "GET /pensum-manager/list HTTP/1.1" 200 1276
+0:0:0:0:0:0:0:1 - - [05/Jan/2026:19:41:34 -0500] "GET /pensum-manager/list HTTP/1.1" 200 1276
+0:0:0:0:0:0:0:1 - - [05/Jan/2026:19:41:42 -0500] "GET /pensum-manager/new HTTP/1.1" 200 1398
+0:0:0:0:0:0:0:1 - - [05/Jan/2026:19:42:00 -0500] "POST /pensum-manager/insert HTTP/1.1" 302 -
+0:0:0:0:0:0:0:1 - - [05/Jan/2026:19:42:00 -0500] "GET /pensum-manager/list HTTP/1.1" 200 1403
+0:0:0:0:0:0:0:1 - - [05/Jan/2026:19:44:57 -0500] "GET /pensum-manager/list HTTP/1.1" 200 1403
+0:0:0:0:0:0:0:1 - - [05/Jan/2026:19:45:35 -0500] "GET /pensum-manager/list HTTP/1.1" 200 1403
+0:0:0:0:0:0:0:1 - - [05/Jan/2026:19:45:53 -0500] "GET /pensum-manager/new HTTP/1.1" 200 1398
+0:0:0:0:0:0:0:1 - - [05/Jan/2026:19:53:16 -0500] "GET /pensum-manager/list HTTP/1.1" 200 1403
