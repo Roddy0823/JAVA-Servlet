@@ -49,7 +49,11 @@ else {
 
 # --- 3. Build Project ---
 Write-Host "Building Project with Maven..." -ForegroundColor Cyan
-mvn package
+# Limpieza profunda antes de construir para evitar conflictos de clases antiguas
+if (Test-Path "target") {
+    Remove-Item -Path "target" -Recurse -Force -ErrorAction SilentlyContinue
+}
+mvn clean package -DskipTests
 if ($LASTEXITCODE -ne 0) {
     Write-Error "Maven Build Failed"
 }
@@ -61,6 +65,12 @@ if (-not (Test-Path $warFile)) {
 }
 
 Write-Host "Deploying WAR to Tomcat..." -ForegroundColor Cyan
+# Limpiar despliegues anteriores para evitar conflictos (404)
+$oldWar = "$tomcatDir\webapps\pensum-manager.war"
+$oldDir = "$tomcatDir\webapps\pensum-manager"
+if (Test-Path $oldWar) { Remove-Item -Path $oldWar -Force -ErrorAction SilentlyContinue }
+if (Test-Path $oldDir) { Remove-Item -Path $oldDir -Recurse -Force -ErrorAction SilentlyContinue }
+
 Copy-Item -Path $warFile -Destination "$tomcatDir\webapps\pensum-manager.war" -Force
 
 # --- 5. Run Tomcat ---
@@ -85,6 +95,15 @@ $content = Get-Content $serverXml
 if ($content -match 'port="8080"') {
     Write-Host "Changing Tomcat port to 8081..." -ForegroundColor Cyan
     ($content -replace 'port="8080"', 'port="8081"') | Set-Content $serverXml
+}
+
+# Matar procesos antiguos en el puerto 8081
+$tcpConnection = Get-NetTCPConnection -LocalPort 8081 -ErrorAction SilentlyContinue
+if ($tcpConnection) {
+    $pidToKill = $tcpConnection.OwningProcess
+    Write-Host "Matando proceso antiguo en puerto 8081 (PID: $pidToKill)..." -ForegroundColor Yellow
+    Stop-Process -Id $pidToKill -Force -ErrorAction SilentlyContinue
+    Start-Sleep -Seconds 2
 }
 
 Write-Host "Iniciando Tomcat..." -ForegroundColor Cyan

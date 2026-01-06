@@ -20,6 +20,15 @@ Hemos incluido un script de PowerShell que descarga Maven y Tomcat, compila el p
 3.  La primera vez tomará unos minutos descargando dependencias.
 4.  Una vez iniciado, abre tu navegador en: `http://localhost:8081/pensum-manager`
 
+## Solución de Problemas (Troubleshooting)
+
+### Error 404 o "Address already in use"
+Si al ejecutar el script te aparece un error de puerto ocupado o la página no carga (404), el script ahora incluye una limpieza automática, pero también puedes intentar:
+1. Detener el script con `Ctrl + C`.
+2. Esperar unos segundos.
+3. Volver a ejecutar `./setup_and_run.ps1` (automáticamente matará procesos antiguos y limpiará instalaciones corruptas).
+
+
 ## Construcción Manual
 Si prefieres hacerlo manualmente:
 - Ejecuta `mvn package`
